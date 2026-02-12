@@ -1,0 +1,45 @@
+# Cardinality Detector Configuration
+# See: https://github.com/your-org/cardinality-detector
+
+backends:
+  - name: production-prometheus
+    type: prometheus
+    url: http://localhost:9090
+    timeout: 30.0
+    concurrency: 10
+
+  # - name: production-mimir
+  #   type: mimir
+  #   url: http://mimir.example.com
+  #   tenant_id: my-tenant
+  #   timeout: 30.0
+  #   concurrency: 10
+
+  # - name: production-thanos
+  #   type: thanos
+  #   url: http://thanos-query.example.com
+  #   timeout: 60.0
+  #   concurrency: 5
+
+  # - name: production-vm
+  #   type: victoriametrics
+  #   url: http://victoriametrics.example.com
+  #   timeout: 30.0
+  #   concurrency: 10
+
+  # - name: production-cortex
+  #   type: cortex
+  #   url: http://cortex.example.com
+  #   tenant_id: my-tenant
+  #   timeout: 30.0
+
+thresholds:
+  exploder_series_count: 10000
+  exploder_growth_rate: 0.1
+  unused_query_days: 30
+  high_cardinality_label: 1000
+  warning_total_series: 1000000
+  critical_total_series: 5000000
+
+default_output_format: markdown
+watch_interval_seconds: 300
